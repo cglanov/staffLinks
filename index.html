@@ -47,9 +47,20 @@
     }
 
     header.banner h1 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.6rem, 1.5vw, 1.1rem);
       font-size: clamp(1.5rem, 3.5vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    header.banner h1 .banner-icon {
+      height: 1.25em;
+      width: 1.25em;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     /* Main Container */
@@ -238,7 +249,11 @@
 <body>
 
   <header class="banner">
-    <h1>AAEE Staff Links</h1>
+    <h1>
+      <img src="favicon.png" alt="" aria-hidden="true" class="banner-icon" />
+      <span>AAEE Staff Links</span>
+      <img src="favicon.png" alt="" aria-hidden="true" class="banner-icon" />
+    </h1>
   </header>
 
   <main>
