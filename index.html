@@ -168,6 +168,39 @@
       color: var(--white);
     }
 
+    /* Eye-Catching Styling for 'temp' Buttons */
+    .link-btn.is-temp {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+      border: 2px solid #d97706;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+    }
+
+    .link-btn.is-temp .link-icon-wrap {
+      border-color: #fcd34d;
+    }
+
+    .link-btn.is-temp .link-label {
+      color: #78350f;
+    }
+
+    .link-btn.is-temp .link-desc {
+      color: #92400e;
+    }
+
+    .link-btn.is-temp:hover,
+    .link-btn.is-temp:focus-visible {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+      border-color: #9a3412;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.35);
+    }
+
+    .link-btn.is-temp:hover .link-label,
+    .link-btn.is-temp:focus-visible .link-label,
+    .link-btn.is-temp:hover .link-desc,
+    .link-btn.is-temp:focus-visible .link-desc {
+      color: var(--white);
+    }
+
     /* Hover Tooltip for Truncated Text */
     .link-tooltip {
       position: absolute;
@@ -568,11 +601,16 @@
         const csvText = await response.text();
         const rows = parseCSV(csvText);
 
-        // Skip row 1 (index 0) and filter out rows missing a label (Col A) or URL (Col B)
-        const dataRows = rows.slice(1).filter(row => row[0] && row[1]);
+        // Skip row 1 (index 0) and filter out rows missing a label (Col A), URL (Col B),
+        // or where Col E ('type') is not 'normal' or 'temp'
+        const dataRows = rows.slice(1).filter(row => {
+          if (!row[0] || !row[1]) return false;
+          const rowType = (row[4] || "").trim().toLowerCase();
+          return rowType === "normal" || rowType === "temp";
+        });
 
         if (dataRows.length === 0) {
-          statusEl.textContent = "No links found in the spreadsheet after row 1.";
+          statusEl.textContent = "No active links found in the spreadsheet.";
           return;
         }
 
@@ -581,12 +619,13 @@
           const url = normalizeUrl(row[1]);
           const descriptionText = row[2] || "";
           const rawIconUrl = row[3] || "";
+          const rowType = (row[4] || "").trim().toLowerCase();
           const iconSrc = normalizeImageUrl(rawIconUrl);
 
           if (!url) return;
 
           const anchor = document.createElement("a");
-          anchor.className = "link-btn";
+          anchor.className = rowType === "temp" ? "link-btn is-temp" : "link-btn";
           anchor.href = url;
           anchor.target = "_blank";
           anchor.rel = "noopener noreferrer";
