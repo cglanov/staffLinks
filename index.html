@@ -168,42 +168,65 @@
       color: var(--white);
     }
 
-    /* Subtly Pulsing Purple Styling for 'temp' / 'temporary' Buttons */
+    /* Eye-Catching Pulsing Purple Styling for 'temp' / 'temporary' Buttons */
     @keyframes tempPulse {
       0%, 100% {
-        background-color: var(--purple-light);
-        border-color: var(--purple-primary);
-        box-shadow: 0 2px 8px rgba(109, 40, 217, 0.14);
+        background-color: #ede9fe;
+        border-color: var(--purple-accent);
+        transform: scale(1);
+        box-shadow:
+          0 0 0 0 rgba(124, 58, 237, 0.55),
+          0 4px 12px rgba(109, 40, 217, 0.2);
       }
       50% {
-        background-color: var(--purple-border);
-        border-color: var(--purple-accent);
-        box-shadow: 0 4px 16px rgba(124, 58, 237, 0.28);
+        background-color: #c4b5fd;
+        border-color: var(--purple-dark);
+        transform: scale(1.018);
+        box-shadow:
+          0 0 0 8px rgba(124, 58, 237, 0),
+          0 8px 24px rgba(109, 40, 217, 0.42);
       }
     }
 
     .link-btn.is-temp {
-      background-color: var(--purple-light);
-      border-color: var(--purple-primary);
-      animation: tempPulse 3.2s ease-in-out infinite;
+      z-index: 2;
+      background-color: #ede9fe;
+      border-color: var(--purple-accent);
+      animation: tempPulse 1.8s ease-in-out infinite;
     }
 
     .link-btn.is-temp .link-icon-wrap {
-      border-color: #c4b5fd;
+      border-color: var(--purple-accent);
+    }
+
+    .link-btn.is-temp .link-desc {
+      color: var(--purple-dark);
+      font-weight: 500;
     }
 
     .link-btn.is-temp:hover,
     .link-btn.is-temp:focus-visible {
+      z-index: 20;
       animation: none;
+      transform: translateY(-3px);
       background-color: var(--purple-primary);
       border-color: var(--purple-dark);
-      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.32);
+    }
+
+    .link-btn.is-temp:hover .link-label,
+    .link-btn.is-temp:focus-visible .link-label,
+    .link-btn.is-temp:hover .link-desc,
+    .link-btn.is-temp:focus-visible .link-desc {
+      color: var(--white);
     }
 
     @media (prefers-reduced-motion: reduce) {
       .link-btn.is-temp {
         animation: none;
-        background-color: var(--purple-light);
+        background-color: #ddd6fe;
+        border-color: var(--purple-dark);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35);
       }
     }
 
