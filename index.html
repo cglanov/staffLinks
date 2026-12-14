@@ -168,30 +168,35 @@
       color: var(--white);
     }
 
-    /* Flashing Purple Pulse + Intermittent Shimmer for 'temp' / 'temporary' Buttons */
+    /* High-Impact Flashing Purple Pulse + Double-Beam Shimmer for 'temp' / 'temporary' Buttons */
     @keyframes tempPulse {
       0%, 100% {
-        background-color: #f3e8ff;
+        background-color: #f5f3ff;
         border-color: var(--purple-accent);
+        transform: scale(1);
         box-shadow:
-          0 0 0 0 rgba(124, 58, 237, 0.55),
-          0 3px 10px rgba(109, 40, 217, 0.18);
+          0 0 0 0 rgba(147, 51, 234, 0.75),
+          0 4px 12px rgba(109, 40, 217, 0.25);
       }
-      50% {
-        background-color: #7c3aed;
-        border-color: var(--purple-dark);
+      45%, 60% {
+        background-color: #7e22ce;
+        border-color: #e9d5ff;
+        transform: scale(1.026);
         box-shadow:
-          0 0 0 8px rgba(124, 58, 237, 0),
-          0 8px 22px rgba(109, 40, 217, 0.42);
+          0 0 0 12px rgba(147, 51, 234, 0),
+          0 0 26px 4px rgba(147, 51, 234, 0.65),
+          0 10px 26px rgba(88, 28, 135, 0.5);
       }
     }
 
     @keyframes tempLabelPulse {
       0%, 100% {
         color: var(--purple-dark);
+        text-shadow: none;
       }
-      50% {
+      45%, 60% {
         color: var(--white);
+        text-shadow: 0 1px 6px rgba(46, 16, 101, 0.45);
       }
     }
 
@@ -199,25 +204,25 @@
       0%, 100% {
         color: var(--text-muted);
       }
-      50% {
+      45%, 60% {
         color: #f3e8ff;
       }
     }
 
     @keyframes tempShimmer {
-      0%, 58% {
+      0%, 28% {
         background-position: 100% 0;
       }
-      88%, 100% {
+      78%, 100% {
         background-position: 0% 0;
       }
     }
 
     .link-btn.is-temp {
-      z-index: 2;
-      background-color: #f3e8ff;
+      z-index: 3;
+      background-color: #f5f3ff;
       border-color: var(--purple-accent);
-      animation: tempPulse 1.8s ease-in-out infinite;
+      animation: tempPulse 1.5s ease-in-out infinite;
     }
 
     .link-btn.is-temp::after {
@@ -226,31 +231,36 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      z-index: 3;
-      background: linear-gradient(
+      z-index: 4;
+      background-image: linear-gradient(
         115deg,
-        transparent 35%,
-        rgba(243, 232, 255, 0.22) 44%,
-        rgba(255, 255, 255, 0.72) 50%,
-        rgba(243, 232, 255, 0.22) 56%,
-        transparent 65%
+        transparent 34%,
+        rgba(168, 85, 247, 0.55) 39%,
+        rgba(255, 255, 255, 0.98) 45%,
+        rgba(233, 213, 255, 0.9) 49%,
+        rgba(168, 85, 247, 0.45) 53%,
+        rgba(255, 255, 255, 0.95) 57%,
+        rgba(168, 85, 247, 0.5) 61%,
+        transparent 66%
       );
       background-size: 300% 100%;
+      background-repeat: no-repeat;
       background-position: 100% 0;
-      animation: tempShimmer 4.2s ease-in-out infinite;
+      animation: tempShimmer 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     .link-btn.is-temp .link-icon-wrap {
       border-color: var(--purple-accent);
+      box-shadow: 0 0 10px rgba(124, 58, 237, 0.35);
     }
 
     .link-btn.is-temp .link-label {
-      animation: tempLabelPulse 1.8s ease-in-out infinite;
+      animation: tempLabelPulse 1.5s ease-in-out infinite;
     }
 
     .link-btn.is-temp .link-desc {
       font-weight: 500;
-      animation: tempDescPulse 1.8s ease-in-out infinite;
+      animation: tempDescPulse 1.5s ease-in-out infinite;
     }
 
     .link-btn.is-temp:hover,
@@ -260,7 +270,7 @@
       transform: translateY(-3px);
       background-color: var(--purple-primary);
       border-color: var(--purple-dark);
-      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.32);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
     }
 
     .link-btn.is-temp:hover::after,
@@ -275,6 +285,7 @@
     .link-btn.is-temp:focus-visible .link-desc {
       animation: none;
       color: var(--white);
+      text-shadow: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -285,9 +296,17 @@
       }
 
       .link-btn.is-temp {
-        background-color: #ddd6fe;
-        border-color: var(--purple-dark);
-        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35);
+        background-color: #7e22ce;
+        border-color: #e9d5ff;
+        box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.45);
+      }
+
+      .link-btn.is-temp .link-label {
+        color: var(--white);
+      }
+
+      .link-btn.is-temp .link-desc {
+        color: #f3e8ff;
       }
 
       .link-btn.is-temp::after {
