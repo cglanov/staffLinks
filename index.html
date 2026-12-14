@@ -168,40 +168,89 @@
       color: var(--white);
     }
 
-    /* Eye-Catching Pulsing Purple Styling for 'temp' / 'temporary' Buttons */
+    /* Flashing Purple Pulse + Intermittent Shimmer for 'temp' / 'temporary' Buttons */
     @keyframes tempPulse {
       0%, 100% {
-        background-color: #ede9fe;
+        background-color: #f3e8ff;
         border-color: var(--purple-accent);
-        transform: scale(1);
         box-shadow:
           0 0 0 0 rgba(124, 58, 237, 0.55),
-          0 4px 12px rgba(109, 40, 217, 0.2);
+          0 3px 10px rgba(109, 40, 217, 0.18);
       }
       50% {
-        background-color: #c4b5fd;
+        background-color: #7c3aed;
         border-color: var(--purple-dark);
-        transform: scale(1.018);
         box-shadow:
           0 0 0 8px rgba(124, 58, 237, 0),
-          0 8px 24px rgba(109, 40, 217, 0.42);
+          0 8px 22px rgba(109, 40, 217, 0.42);
+      }
+    }
+
+    @keyframes tempLabelPulse {
+      0%, 100% {
+        color: var(--purple-dark);
+      }
+      50% {
+        color: var(--white);
+      }
+    }
+
+    @keyframes tempDescPulse {
+      0%, 100% {
+        color: var(--text-muted);
+      }
+      50% {
+        color: #f3e8ff;
+      }
+    }
+
+    @keyframes tempShimmer {
+      0%, 58% {
+        background-position: 100% 0;
+      }
+      88%, 100% {
+        background-position: 0% 0;
       }
     }
 
     .link-btn.is-temp {
       z-index: 2;
-      background-color: #ede9fe;
+      background-color: #f3e8ff;
       border-color: var(--purple-accent);
       animation: tempPulse 1.8s ease-in-out infinite;
+    }
+
+    .link-btn.is-temp::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(243, 232, 255, 0.22) 44%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(243, 232, 255, 0.22) 56%,
+        transparent 65%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      animation: tempShimmer 4.2s ease-in-out infinite;
     }
 
     .link-btn.is-temp .link-icon-wrap {
       border-color: var(--purple-accent);
     }
 
+    .link-btn.is-temp .link-label {
+      animation: tempLabelPulse 1.8s ease-in-out infinite;
+    }
+
     .link-btn.is-temp .link-desc {
-      color: var(--purple-dark);
       font-weight: 500;
+      animation: tempDescPulse 1.8s ease-in-out infinite;
     }
 
     .link-btn.is-temp:hover,
@@ -214,19 +263,35 @@
       box-shadow: 0 8px 20px rgba(109, 40, 217, 0.32);
     }
 
+    .link-btn.is-temp:hover::after,
+    .link-btn.is-temp:focus-visible::after {
+      animation: none;
+      opacity: 0;
+    }
+
     .link-btn.is-temp:hover .link-label,
     .link-btn.is-temp:focus-visible .link-label,
     .link-btn.is-temp:hover .link-desc,
     .link-btn.is-temp:focus-visible .link-desc {
+      animation: none;
       color: var(--white);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .link-btn.is-temp {
+      .link-btn.is-temp,
+      .link-btn.is-temp .link-label,
+      .link-btn.is-temp .link-desc {
         animation: none;
+      }
+
+      .link-btn.is-temp {
         background-color: #ddd6fe;
         border-color: var(--purple-dark);
         box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35);
+      }
+
+      .link-btn.is-temp::after {
+        display: none;
       }
     }
 
