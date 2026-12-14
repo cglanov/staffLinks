@@ -168,37 +168,43 @@
       color: var(--white);
     }
 
-    /* Eye-Catching Styling for 'temp' Buttons */
+    /* Subtly Pulsing Purple Styling for 'temp' / 'temporary' Buttons */
+    @keyframes tempPulse {
+      0%, 100% {
+        background-color: var(--purple-light);
+        border-color: var(--purple-primary);
+        box-shadow: 0 2px 8px rgba(109, 40, 217, 0.14);
+      }
+      50% {
+        background-color: var(--purple-border);
+        border-color: var(--purple-accent);
+        box-shadow: 0 4px 16px rgba(124, 58, 237, 0.28);
+      }
+    }
+
     .link-btn.is-temp {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
-      border: 2px solid #d97706;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+      background-color: var(--purple-light);
+      border-color: var(--purple-primary);
+      animation: tempPulse 3.2s ease-in-out infinite;
     }
 
     .link-btn.is-temp .link-icon-wrap {
-      border-color: #fcd34d;
-    }
-
-    .link-btn.is-temp .link-label {
-      color: #78350f;
-    }
-
-    .link-btn.is-temp .link-desc {
-      color: #92400e;
+      border-color: #c4b5fd;
     }
 
     .link-btn.is-temp:hover,
     .link-btn.is-temp:focus-visible {
-      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
-      border-color: #9a3412;
-      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.35);
+      animation: none;
+      background-color: var(--purple-primary);
+      border-color: var(--purple-dark);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
     }
 
-    .link-btn.is-temp:hover .link-label,
-    .link-btn.is-temp:focus-visible .link-label,
-    .link-btn.is-temp:hover .link-desc,
-    .link-btn.is-temp:focus-visible .link-desc {
-      color: var(--white);
+    @media (prefers-reduced-motion: reduce) {
+      .link-btn.is-temp {
+        animation: none;
+        background-color: var(--purple-light);
+      }
     }
 
     /* Hover Tooltip for Truncated Text */
@@ -600,13 +606,14 @@
 
         const csvText = await response.text();
         const rows = parseCSV(csvText);
+        const isTempType = type => type === "temp" || type === "temporary";
 
         // Skip row 1 (index 0) and filter out rows missing a label (Col A), URL (Col B),
-        // or where Col E ('type') is not 'normal' or 'temp'
+        // or where Col E ('type') is not 'normal', 'temp', or 'temporary'
         const dataRows = rows.slice(1).filter(row => {
           if (!row[0] || !row[1]) return false;
           const rowType = (row[4] || "").trim().toLowerCase();
-          return rowType === "normal" || rowType === "temp";
+          return rowType === "normal" || isTempType(rowType);
         });
 
         if (dataRows.length === 0) {
@@ -625,7 +632,7 @@
           if (!url) return;
 
           const anchor = document.createElement("a");
-          anchor.className = rowType === "temp" ? "link-btn is-temp" : "link-btn";
+          anchor.className = isTempType(rowType) ? "link-btn is-temp" : "link-btn";
           anchor.href = url;
           anchor.target = "_blank";
           anchor.rel = "noopener noreferrer";
